@@ -740,10 +740,18 @@ img{max-width:100%}
         </div>
       </div>
 
-      <div style="padding:0 16px 24px">
+      <div style="padding:0 16px 8px">
         <div class="settings-card">
+          <div class="settings-row" onclick="clearHistory()" style="cursor:pointer">
+            <div class="settings-row-icon" style="background:#FFF0F0"><i class="ti ti-trash" style="color:var(--red)"></i></div>
+            <div class="settings-row-text">
+              <div class="settings-row-title" style="color:var(--red)">Effacer l'historique</div>
+              <div class="settings-row-sub">Supprimer toutes les discussions</div>
+            </div>
+            <div class="settings-row-right"><i class="ti ti-chevron-right"></i></div>
+          </div>
           <div class="settings-row">
-            <div class="settings-row-icon" style="background:#FFF0F0"><i class="ti ti-alert-circle" style="color:var(--red)"></i></div>
+            <div class="settings-row-icon" style="background:#FFF0F0"><i class="ti ti-alert-circle" style="color:var(--orange)"></i></div>
             <div class="settings-row-text">
               <div class="settings-row-title">Signaler un probleme</div>
               <div class="settings-row-sub">nzambimana.janvier@etudiant.univ.bi</div>
@@ -773,8 +781,125 @@ let selectedTech  = 'web';
 let isGenerating  = false;
 let msgCounter    = 0;
 
+// ===== STORAGE HELPERS =====
+function saveHistory() {
+  try {
+    // Garder max 100 messages
+    const toSave = chatHistory.slice(-100);
+    localStorage.setItem('edubot_history', JSON.stringify(toSave));
+  } catch(e) { console.warn('Sauvegarde impossible:', e); }
+}
+
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem('edubot_history');
+    if (!raw) return [];
+    return JSON.parse(raw);
+  } catch(e) { return []; }
+}
+
+function saveMessages() {
+  try {
+    const area = document.getElementById('messages-area');
+    if (!area) return;
+    // Sauvegarder chaque message (role + content + time)
+    const msgs = [];
+    area.querySelectorAll('.msg-row').forEach(row => {
+      const isUser = row.classList.contains('user');
+      const bubble = row.querySelector('.msg-bubble');
+      const time   = row.querySelector('.msg-time');
+      if (!bubble) return;
+      msgs.push({
+        role:    isUser ? 'user' : 'bot',
+        content: bubble.getAttribute('data-raw') || bubble.innerText,
+        time:    time ? time.textContent.trim() : ''
+      });
+    });
+    localStorage.setItem('edubot_messages', JSON.stringify(msgs.slice(-100)));
+  } catch(e) { console.warn('Save messages error:', e); }
+}
+
+function restoreMessages() {
+  try {
+    const raw = localStorage.getItem('edubot_messages');
+    if (!raw) return;
+    const msgs = JSON.parse(raw);
+    if (!msgs || msgs.length === 0) return;
+    const area = document.getElementById('messages-area');
+    // Supprimer le message de bienvenue initial
+    const welcome = document.getElementById('welcome-bubble');
+    if (welcome) welcome.closest('.msg-row').remove();
+    const chips = document.getElementById('welcome-chips');
+    if (chips) chips.remove();
+    // Reconstruire les messages
+    msgs.forEach(m => {
+      restoreOneMessage(m.role, m.content, m.time);
+    });
+    area.scrollTop = area.scrollHeight;
+  } catch(e) { console.warn('Restore error:', e); }
+}
+
+function restoreOneMessage(role, content, timeStr) {
+  const area  = document.getElementById('messages-area');
+  const id    = 'msg-' + (++msgCounter);
+  const isBot = role === 'bot';
+  const row   = document.createElement('div');
+  row.className = 'msg-row' + (isBot ? '' : ' user');
+  row.id = id;
+  const formatted = formatMessage(content);
+  if (isBot) {
+    row.innerHTML = `
+      <div class="msg-avatar"><i class="ti ti-brain"></i></div>
+      <div>
+        <div class="msg-bubble bot" data-raw="${content.replace(/"/g,'&quot;')}">${formatted}</div>
+        <div class="msg-time">${timeStr || ''}</div>
+        <div class="msg-reactions">
+          <button class="react-btn" onclick="react(this,'liked')"><i class="ti ti-thumb-up"></i></button>
+          <button class="react-btn" onclick="react(this,'disliked')"><i class="ti ti-thumb-down"></i></button>
+          <button class="react-btn" onclick="copyMsg(this)"><i class="ti ti-copy"></i></button>
+        </div>
+        <div style="font-size:10px;color:var(--text-4);margin-top:4px;padding:0 2px;word-break:break-word">Verifiez les informations avant de les confirmer.</div>
+      </div>`;
+  } else {
+    row.innerHTML = `
+      <div>
+        <div class="msg-bubble user" data-raw="${content.replace(/"/g,'&quot;')}">${formatted}</div>
+        <div class="msg-time" style="justify-content:flex-end">${timeStr || ''}<i class="ti ti-checks"></i></div>
+      </div>`;
+  }
+  area.appendChild(row);
+}
+
+function clearHistory() {
+  if (!confirm('Supprimer tout l\'historique des discussions ?')) return;
+  localStorage.removeItem('edubot_history');
+  localStorage.removeItem('edubot_messages');
+  chatHistory = [];
+  msgCounter  = 0;
+  const area = document.getElementById('messages-area');
+  area.innerHTML = `
+    <div class="msg-row">
+      <div class="msg-avatar"><i class="ti ti-brain"></i></div>
+      <div>
+        <div class="msg-bubble bot" id="welcome-bubble">
+          Bonjour ! Je suis <strong>EduBot</strong>, votre assistant pedagogique.<br><br>
+          Je peux vous aider en francais, anglais, swahili ou kirundi. Posez-moi n'importe quelle question !
+        </div>
+        <div class="msg-actions" id="welcome-chips">
+          <button class="msg-action-btn" onclick="sendChip('Donne un exemple')">Donne un exemple</button>
+          <button class="msg-action-btn" onclick="sendChip('Comment ca fonctionne ?')">Comment ca fonctionne ?</button>
+        </div>
+      </div>
+    </div>`;
+  showToast('Historique supprime');
+}
+
 // ===== INIT =====
 window.addEventListener('load', () => {
+  // Restaurer historique
+  chatHistory = loadHistory();
+  restoreMessages();
+
   setTimeout(() => {
     document.getElementById('loader').classList.add('done');
   }, 2200);
@@ -900,7 +1025,7 @@ function addMessage(role, content) {
     row.innerHTML = `
       <div class="msg-avatar"><i class="ti ti-brain"></i></div>
       <div>
-        <div class="msg-bubble bot">${formattedContent}</div>
+        <div class="msg-bubble bot" data-raw="${content.replace(/"/g,'&quot;')}">${formattedContent}</div>
         <div class="msg-time">${timeStr}</div>
         <div class="msg-reactions">
           <button class="react-btn" onclick="react(this,'liked')"><i class="ti ti-thumb-up"></i></button>
@@ -912,13 +1037,14 @@ function addMessage(role, content) {
   } else {
     row.innerHTML = `
       <div>
-        <div class="msg-bubble user">${formattedContent}</div>
+        <div class="msg-bubble user" data-raw="${content.replace(/"/g,'&quot;')}">${formattedContent}</div>
         <div class="msg-time" style="justify-content:flex-end">${timeStr}<i class="ti ti-checks"></i></div>
       </div>`;
   }
 
   area.appendChild(row);
   area.scrollTop = area.scrollHeight;
+  saveMessages();
   return id;
 }
 
@@ -979,6 +1105,7 @@ async function sendMessage() {
 
   addMessage('user', msg);
   chatHistory.push({role:'user', content: msg});
+  saveHistory();
   addTyping();
   isGenerating = true;
   document.getElementById('chat-send-btn').disabled = true;
@@ -1017,6 +1144,7 @@ async function sendMessage() {
             bubble.closest('.messages-area') && (bubble.closest('.messages-area').scrollTop = bubble.closest('.messages-area').scrollHeight);
           } else if (evt.type === 'done') {
             chatHistory.push({role:'assistant', content: fullText});
+            saveHistory();
             finalizeStreamingMessage(msgId, fullText);
           }
         } catch(parseErr) {}
@@ -1053,7 +1181,7 @@ function addStreamingMessage() {
 function finalizeStreamingMessage(id, fullText) {
   const bubble = document.getElementById('stream-bubble-' + id);
   const timeDiv = document.getElementById('stream-time-' + id);
-  if (bubble) bubble.innerHTML = formatMessage(fullText);
+  if (bubble) { bubble.setAttribute('data-raw', fullText); bubble.innerHTML = formatMessage(fullText); }
   if (timeDiv) {
     const timeStr = new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
     timeDiv.outerHTML = `
@@ -1067,6 +1195,7 @@ function finalizeStreamingMessage(id, fullText) {
   }
   const area = document.getElementById('messages-area');
   if (area) area.scrollTop = area.scrollHeight;
+  saveMessages();
 }
 
 // ===== FONT SIZE =====
@@ -1225,7 +1354,7 @@ function showCodeResult(response, modelUsed) {
     </div>
     <div style="margin-top:10px;padding:10px 12px;background:var(--orange-pale);border:1px solid #FDD;border-radius:var(--radius-md);font-size:11px;color:var(--text-2);line-height:1.6;word-break:break-word">
       <strong style="color:var(--orange)">IMPORTANT</strong> : Veuillez verifier les informations et le code avant de les utiliser ou de les confirmer.<br>
-      <span style="color:var(--text-3)">Janvier NZAMBIMANA | M1 ITN &nbsp;|&nbsp; Support :janviernzambimana91@gmail.com</span>
+      <span style="color:var(--text-3)">Janvier NZAMBIMANA | M1 ITN &nbsp;|&nbsp; Support : nzambimana.janvier@etudiant.univ.bi</span>
     </div>`;
 }
 
