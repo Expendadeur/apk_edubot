@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>EduBot - Assistant Pedagogique</title>
+<title>EduBot - Assistant Pédagogique</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -149,7 +149,6 @@ img{max-width:100%}
 .lang-bar::-webkit-scrollbar{display:none}
 .lang-btn{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text-2);white-space:nowrap;transition:all .2s;background:var(--surface)}
 .lang-btn.active{background:var(--blue-pale);border-color:var(--blue-border);color:var(--blue-main)}
-.lang-btn img{width:16px;height:12px;object-fit:cover;border-radius:2px}
 
 .messages-area{flex:1;overflow-y:auto;padding:14px 14px 4px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
 .messages-area::-webkit-scrollbar{display:none}
@@ -158,13 +157,13 @@ img{max-width:100%}
 .msg-row.user{flex-direction:row-reverse}
 .msg-avatar{width:32px;height:32px;border-radius:50%;background:var(--blue-dark);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .msg-avatar i{font-size:16px;color:#fff}
-.msg-avatar img{width:32px;height:32px;border-radius:50%;object-fit:cover}
 .msg-bubble{max-width:82%;padding:10px 13px;border-radius:var(--radius-lg);font-size:13.5px;line-height:1.6;position:relative;word-break:break-word;overflow-wrap:anywhere}
 .msg-bubble.bot{background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:4px;color:var(--text-1);box-shadow:var(--shadow-sm)}
 .msg-bubble.user{background:var(--blue-main);border-bottom-right-radius:4px;color:#fff}
+.msg-bubble.error-bubble{background:#FFF5F5;border-color:#FECACA}
 .msg-time{font-size:10px;margin-top:4px;opacity:.6;display:flex;align-items:center;gap:3px}
 .msg-time i{font-size:12px;color:#17B26A}
-.msg-actions{display:flex;gap:6px;margin-top:8px}
+.msg-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .msg-action-btn{padding:4px 10px;border-radius:20px;border:1px solid var(--border);font-size:11px;font-weight:500;color:var(--text-2);background:var(--bg);transition:all .2s}
 .msg-action-btn:active{background:var(--blue-pale);color:var(--blue-main);border-color:var(--blue-border)}
 .msg-reactions{display:flex;gap:6px;margin-top:6px;align-items:center}
@@ -179,6 +178,15 @@ img{max-width:100%}
 .msg-bubble ul li{font-size:13px;line-height:1.7;color:var(--text-2)}
 .msg-bubble p{margin-bottom:6px}
 .msg-bubble p:last-child{margin-bottom:0}
+
+/* Erreur stylisée */
+.error-card{background:#FFF5F5;border:1px solid #FECACA;border-radius:var(--radius-md);padding:12px 14px}
+.error-card-title{font-size:13px;font-weight:700;color:#B91C1C;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.error-card-title i{font-size:16px}
+.error-card-body{font-size:13px;color:var(--text-2);line-height:1.6}
+.error-retry-btn{margin-top:10px;padding:7px 14px;border-radius:var(--radius-md);background:var(--blue-main);color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+.error-retry-btn:active{opacity:.8}
+.error-retry-btn i{font-size:14px}
 
 .typing-row{display:flex;gap:8px;align-items:flex-end}
 .typing-bubble{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);border-bottom-left-radius:4px;padding:12px 16px;display:flex;gap:5px;align-items:center;box-shadow:var(--shadow-sm)}
@@ -232,19 +240,8 @@ img{max-width:100%}
 .sugg-item:active{background:var(--blue-pale);color:var(--blue-main);border-color:var(--blue-border)}
 .sugg-item i{font-size:16px;color:var(--text-4)}
 
-/* Code result panel */
-.result-files{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
-.result-files::-webkit-scrollbar{display:none}
-.file-chip{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);font-size:11px;font-weight:600;color:var(--text-2);white-space:nowrap;cursor:pointer;transition:all .2s}
-.file-chip.active{background:var(--blue-pale);border-color:var(--blue-border);color:var(--blue-main)}
-.file-chip i{font-size:13px}
-.code-block{background:#0F1B3D;border-radius:var(--radius-md);padding:14px;overflow-x:auto;min-height:200px}
-.code-block pre{font-family:var(--mono);font-size:12px;line-height:1.7;color:#C8D6F8}
-.code-block .kw{color:#79B8FF}
-.code-block .str{color:#9ECBFF}
-.code-block .cm{color:#6A737D}
-.code-block .tag{color:#85E89D}
-.code-block .attr{color:#FFAB70}
+.code-block{background:#0F1B3D;border-radius:var(--radius-md);padding:14px;overflow-x:auto;min-height:80px}
+.code-block pre{font-family:var(--mono);font-size:12px;line-height:1.7;color:#C8D6F8;white-space:pre-wrap;word-break:break-word}
 .code-result-actions{display:flex;gap:8px;margin-top:10px}
 .code-action-btn{flex:1;padding:10px;border-radius:var(--radius-md);border:1.5px solid var(--border);font-size:13px;font-weight:600;color:var(--text-2);background:var(--surface);display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s}
 .code-action-btn:active{background:var(--blue-pale);color:var(--blue-main);border-color:var(--blue-border)}
@@ -281,14 +278,50 @@ img{max-width:100%}
 .toggle.on{background:var(--blue-main)}
 .toggle.on::after{transform:translateX(20px)}
 
-.about-card{background:linear-gradient(135deg,var(--blue-dark),var(--blue-main));border-radius:var(--radius-lg);padding:20px;margin:0 16px 16px;text-align:center;box-shadow:var(--shadow-md)}
-.about-logo{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
-.about-logo i{font-size:32px;color:#fff}
-.about-name{font-size:16px;font-weight:800;color:#fff;margin-bottom:2px}
-.about-sub{font-size:12px;color:rgba(255,255,255,.7);margin-bottom:12px}
-.about-version{display:inline-block;padding:3px 10px;background:rgba(255,255,255,.15);border-radius:20px;font-size:11px;color:rgba(255,255,255,.8);font-weight:600;margin-bottom:14px}
-.about-donate{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-md);padding:10px 14px;font-size:12px;color:#fff;line-height:1.6;text-align:left}
-.about-donate strong{display:block;margin-bottom:2px;font-size:13px}
+/* ===== ABOUT CARD REDESIGNÉE ===== */
+.about-card-v2{margin:0 16px 16px;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md)}
+.about-hero{background:linear-gradient(145deg,#0F1B3D 0%,#1A3C8F 50%,#2251CC 100%);padding:28px 20px 22px;text-align:center;position:relative;overflow:hidden}
+.about-hero::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.05)}
+.about-hero::after{content:'';position:absolute;bottom:-20px;left:-20px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.04)}
+.about-logo-v2{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.about-logo-v2 i{font-size:36px;color:#fff}
+.about-app-name{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:3px}
+.about-app-tagline{font-size:12px;color:rgba(255,255,255,.65);margin-bottom:14px}
+.about-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.about-badge{padding:4px 12px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:11px;color:rgba(255,255,255,.85);font-weight:600}
+.about-body{background:var(--surface)}
+.about-dev-row{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--border)}
+.about-dev-avatar{width:48px;height:48px;border-radius:50%;background:var(--blue-pale);border:2px solid var(--blue-border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.about-dev-avatar i{font-size:22px;color:var(--blue-main)}
+.about-dev-name{font-size:14px;font-weight:700;color:var(--text-1)}
+.about-dev-role{font-size:12px;color:var(--text-3);margin-top:1px}
+.about-dev-contact{font-size:11px;color:var(--blue-main);margin-top:2px;font-weight:600}
+.about-stats-row{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--border)}
+.about-stat{padding:14px 10px;text-align:center;border-right:1px solid var(--border)}
+.about-stat:last-child{border-right:none}
+.about-stat-num{font-size:18px;font-weight:800;color:var(--blue-main);display:block}
+.about-stat-label{font-size:10px;color:var(--text-3);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.about-models-section{padding:14px 16px;border-bottom:1px solid var(--border)}
+.about-models-title{font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.about-models-grid{display:flex;flex-wrap:wrap;gap:6px}
+.about-model-chip{padding:4px 10px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--border);font-size:11px;color:var(--text-2);font-weight:500}
+.about-model-chip.groq{border-left:3px solid var(--orange);padding-left:8px}
+.about-model-chip.gemini{border-left:3px solid var(--blue-main);padding-left:8px}
+.about-langs-row{display:flex;gap:6px;padding:14px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.about-lang-tag{padding:5px 12px;border-radius:20px;background:var(--green-pale);border:1px solid #BBF7D0;font-size:12px;font-weight:600;color:#059669}
+.about-donate-section{padding:14px 16px;background:var(--orange-pale);border-top:1px solid #FDD}
+.about-donate-title{font-size:13px;font-weight:700;color:#92400E;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.about-donate-title i{font-size:16px;color:var(--orange)}
+.about-donate-body{font-size:12px;color:#78350F;line-height:1.6}
+.about-donate-number{font-size:14px;font-weight:700;color:#92400E;margin-top:4px;display:block}
+
+/* ===== MODAL À PROPOS ===== */
+#about-modal{position:absolute;inset:0;z-index:200;display:flex;flex-direction:column;background:var(--bg);transform:translateY(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+#about-modal.open{transform:translateY(0)}
+.modal-hdr{background:var(--blue-dark);padding:0 16px;height:var(--header-h);display:flex;align-items:center;gap:12px;flex-shrink:0}
+.modal-hdr-title{font-size:16px;font-weight:700;color:#fff;flex:1}
+.modal-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal-scroll::-webkit-scrollbar{display:none}
 
 /* ===== SIDEBAR DRAWER ===== */
 #sidebar{position:absolute;inset:0;z-index:100;pointer-events:none}
@@ -319,7 +352,7 @@ img{max-width:100%}
 .sidebar-donate-btn span{font-size:13px;font-weight:700;color:#fff}
 
 /* ===== LOADER OVERLAY ===== */
-#loader{position:absolute;inset:0;background:var(--blue-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:200;transition:opacity .5s}
+#loader{position:absolute;inset:0;background:var(--blue-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:300;transition:opacity .5s}
 #loader.done{opacity:0;pointer-events:none}
 .loader-logo{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;margin-bottom:20px;animation:logoPulse 1.5s infinite}
 .loader-logo i{font-size:40px;color:#fff}
@@ -339,12 +372,15 @@ img{max-width:100%}
 .font-size-btn.active{background:var(--blue-main);border-color:var(--blue-main);color:#fff}
 
 /* ===== OFFLINE BANNER ===== */
-#offline-banner{position:absolute;top:0;left:0;right:0;z-index:300;background:#B91C1C;color:#fff;font-size:13px;font-weight:600;text-align:center;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:8px;transform:translateY(-100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+#offline-banner{position:absolute;top:0;left:0;right:0;z-index:200;background:#B91C1C;color:#fff;font-size:13px;font-weight:600;text-align:center;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:8px;transform:translateY(-100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
 #offline-banner.show{transform:translateY(0)}
 #offline-banner i{font-size:16px}
 
 /* ===== UTILS ===== */
 .hidden{display:none!important}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.stream-cursor{animation:blink 0.8s infinite;font-weight:300;color:var(--blue-main)}
 </style>
 </head>
 <body>
@@ -353,14 +389,14 @@ img{max-width:100%}
   <!-- OFFLINE BANNER -->
   <div id="offline-banner">
     <i class="ti ti-wifi-off"></i>
-    <span>Pas de connexion internet — Verifiez votre reseau et reessayez.</span>
+    <span>Pas de connexion internet — Vérifiez votre réseau.</span>
   </div>
 
   <!-- LOADER -->
   <div id="loader">
     <div class="loader-logo"><i class="ti ti-brain"></i></div>
     <div class="loader-title">EduBot</div>
-    <div class="loader-sub">Assistant Pedagogique Intelligent</div>
+    <div class="loader-sub">Assistant Pédagogique Intelligent</div>
     <div class="loader-bar"><div class="loader-fill"></div></div>
   </div>
 
@@ -375,7 +411,7 @@ img{max-width:100%}
         <div class="sidebar-avatar"><i class="ti ti-user"></i></div>
         <div>
           <div class="sidebar-user-name">Bienvenue</div>
-          <div class="sidebar-user-role">Etudiant / Utilisateur</div>
+          <div class="sidebar-user-role">Étudiant / Utilisateur</div>
         </div>
       </div>
       <div class="sidebar-body">
@@ -389,27 +425,125 @@ img{max-width:100%}
         </div>
         <div class="sidebar-item" onclick="goTo('code');closeSidebar()">
           <div class="sidebar-item-icon" style="background:var(--purple-pale)"><i class="ti ti-code" style="color:var(--purple)"></i></div>
-          <span class="sidebar-item-label">Generer du code</span>
+          <span class="sidebar-item-label">Générer du code</span>
         </div>
         <div class="sidebar-divider"></div>
         <div class="sidebar-item" onclick="goTo('settings');closeSidebar()">
           <div class="sidebar-item-icon" style="background:var(--orange-pale)"><i class="ti ti-settings" style="color:var(--orange)"></i></div>
-          <span class="sidebar-item-label">Parametres</span>
+          <span class="sidebar-item-label">Paramètres</span>
         </div>
+        <div class="sidebar-item" onclick="openAboutModal();closeSidebar()">
+          <div class="sidebar-item-icon" style="background:var(--bg)"><i class="ti ti-info-circle" style="color:var(--text-3)"></i></div>
+          <span class="sidebar-item-label">À propos d'EduBot</span>
+        </div>
+        <div class="sidebar-divider"></div>
         <div class="sidebar-item" onclick="goTo('settings');closeSidebar()">
           <div class="sidebar-item-icon" style="background:#FFF0F0"><i class="ti ti-language" style="color:var(--red)"></i></div>
           <span class="sidebar-item-label">Langue</span>
         </div>
-        <div class="sidebar-divider"></div>
-        <div class="sidebar-item" onclick="showToast('A propos : EduBot v4 par Janvier NZAMBIMANA')">
-          <div class="sidebar-item-icon" style="background:var(--bg)"><i class="ti ti-info-circle" style="color:var(--text-3)"></i></div>
-          <span class="sidebar-item-label">A propos d'EduBot</span>
-        </div>
       </div>
       <div class="sidebar-footer">
-        <button class="sidebar-donate-btn" onclick="showToast('Don : +257 68 58 97 29 - Merci !')">
+        <button class="sidebar-donate-btn" onclick="showToast('Don : +257 68 58 97 29 — Merci !')">
           <i class="ti ti-heart"></i>
           <span>Soutenir EduBot</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== MODAL À PROPOS ====== -->
+  <div id="about-modal">
+    <div class="modal-hdr">
+      <button class="hdr-back" onclick="closeAboutModal()"><i class="ti ti-arrow-left"></i></button>
+      <div class="modal-hdr-title">À propos d'EduBot</div>
+    </div>
+    <div class="modal-scroll">
+      <div class="about-card-v2" style="margin-top:16px">
+        <div class="about-hero">
+          <div class="about-logo-v2"><i class="ti ti-brain"></i></div>
+          <div class="about-app-name">EduBot</div>
+          <div class="about-app-tagline">Assistant Pédagogique Intelligent</div>
+          <div class="about-badges">
+            <span class="about-badge">Version 3.0.0</span>
+            <span class="about-badge">Gratuit</span>
+            <span class="about-badge">Open Education</span>
+          </div>
+        </div>
+        <div class="about-body">
+          <div class="about-dev-row">
+            <div class="about-dev-avatar"><i class="ti ti-user-circle"></i></div>
+            <div>
+              <div class="about-dev-name">Janvier NZAMBIMANA</div>
+              <div class="about-dev-role">Étudiant M1 — ITN (Informatique et Technologies du Numérique)</div>
+              <div class="about-dev-contact">janviernzambimana91@gmail.com</div>
+            </div>
+          </div>
+          <div class="about-stats-row">
+            <div class="about-stat">
+              <span class="about-stat-num">10+</span>
+              <span class="about-stat-label">Modèles IA</span>
+            </div>
+            <div class="about-stat">
+              <span class="about-stat-num">4</span>
+              <span class="about-stat-label">Langues</span>
+            </div>
+            <div class="about-stat">
+              <span class="about-stat-num">6</span>
+              <span class="about-stat-label">Domaines</span>
+            </div>
+          </div>
+          <div class="about-models-section">
+            <div class="about-models-title">Modèles IA utilisés</div>
+            <div class="about-models-grid">
+              <span class="about-model-chip groq">Llama 3.3 70B</span>
+              <span class="about-model-chip groq">Llama 3.1 8B</span>
+              <span class="about-model-chip groq">Llama 4 Scout</span>
+              <span class="about-model-chip groq">Llama 4 Maverick</span>
+              <span class="about-model-chip groq">Qwen 3 32B</span>
+              <span class="about-model-chip groq">Gemma 2 9B</span>
+              <span class="about-model-chip gemini">Gemini 2.5 Flash</span>
+              <span class="about-model-chip gemini">Gemini 2.5 Pro</span>
+              <span class="about-model-chip gemini">Gemini 2.0 Flash</span>
+            </div>
+            <div style="margin-top:10px;font-size:11px;color:var(--text-3);line-height:1.5">
+              Système de fallback automatique : si un modèle est indisponible, EduBot passe automatiquement au suivant pour garantir la continuité du service.
+            </div>
+          </div>
+          <div class="about-langs-row">
+            <span class="about-lang-tag">Français</span>
+            <span class="about-lang-tag">English</span>
+            <span class="about-lang-tag">Kirundi</span>
+            <span class="about-lang-tag">Kiswahili</span>
+          </div>
+          <div style="padding:14px 16px;border-bottom:1px solid var(--border)">
+            <div style="font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Domaines couverts</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span style="padding:4px 10px;border-radius:var(--radius-sm);background:var(--blue-pale);border:1px solid var(--blue-border);font-size:11px;color:var(--blue-main);font-weight:600">Informatique & Tech</span>
+              <span style="padding:4px 10px;border-radius:var(--radius-sm);background:var(--green-pale);border:1px solid #BBF7D0;font-size:11px;color:#059669;font-weight:600">Sciences exactes</span>
+              <span style="padding:4px 10px;border-radius:var(--radius-sm);background:var(--orange-pale);border:1px solid #FDD;font-size:11px;color:var(--orange);font-weight:600">Sciences humaines</span>
+              <span style="padding:4px 10px;border-radius:var(--radius-sm);background:#FFF0F8;border:1px solid #FBCFE8;font-size:11px;color:#BE185D;font-weight:600">Santé & Bien-être</span>
+              <span style="padding:4px 10px;border-radius:var(--radius-sm);background:var(--purple-pale);border:1px solid #DDD6FE;font-size:11px;color:var(--purple);font-weight:600">Génération de code</span>
+              <span style="padding:4px 10px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--border);font-size:11px;color:var(--text-2);font-weight:600">Questions générales</span>
+            </div>
+          </div>
+          <div style="padding:14px 16px;border-bottom:1px solid var(--border)">
+            <div style="font-size:12px;color:var(--text-2);line-height:1.7">
+              EduBot a été conçu pour aider les étudiants africains et du monde entier à accéder à un assistant pédagogique intelligent, gratuit et multilingue. Il utilise un système d'agents spécialisés basé sur <strong>LangGraph</strong> pour router intelligemment chaque question vers l'agent et le modèle IA les plus adaptés.
+            </div>
+          </div>
+          <div class="about-donate-section">
+            <div class="about-donate-title"><i class="ti ti-heart-filled"></i>Soutenir EduBot</div>
+            <div class="about-donate-body">
+              EduBot est entièrement gratuit pour tous les étudiants. Si vous le trouvez utile, vous pouvez soutenir son développement :
+              <span class="about-donate-number">Mobile Money / Lumicash : +257 68 58 97 29</span>
+              Nom : Janvier NZAMBIMANA — Merci pour votre soutien !
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0 16px 24px">
+        <button onclick="closeAboutModal()" style="width:100%;padding:14px;border-radius:var(--radius-lg);background:var(--blue-main);color:#fff;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(34,81,204,.3)">
+          Fermer
         </button>
       </div>
     </div>
@@ -422,7 +556,7 @@ img{max-width:100%}
         <div class="home-hero-top">
           <button class="home-menu-btn" onclick="openSidebar()"><i class="ti ti-menu-2"></i></button>
           <div style="text-align:center">
-            <div class="home-brand">EduBot <span>Assistant pedagogique intelligent</span></div>
+            <div class="home-brand">EduBot <span>Assistant pédagogique intelligent</span></div>
           </div>
           <button class="home-notif"><i class="ti ti-bell"></i></button>
         </div>
@@ -440,7 +574,7 @@ img{max-width:100%}
           <span class="section-title">Exemples rapides</span>
         </div>
         <div class="quick-grid">
-          <div class="quick-card" onclick="goToChat('Explique-moi un cours de mathematiques')">
+          <div class="quick-card" onclick="goToChat('Explique-moi un cours de mathématiques')">
             <div class="quick-card-icon" style="background:var(--blue-pale)"><i class="ti ti-book-2" style="color:var(--blue-main)"></i></div>
             <span class="quick-card-label">Expliquer un cours</span>
           </div>
@@ -450,7 +584,7 @@ img{max-width:100%}
           </div>
           <div class="quick-card" onclick="goTo('code')">
             <div class="quick-card-icon" style="background:var(--purple-pale)"><i class="ti ti-code" style="color:var(--purple)"></i></div>
-            <span class="quick-card-label">Generer du code</span>
+            <span class="quick-card-label">Générer du code</span>
           </div>
           <div class="quick-card" onclick="goToChat('Traduis ce texte en anglais')">
             <div class="quick-card-icon" style="background:var(--orange-pale)"><i class="ti ti-language" style="color:var(--orange)"></i></div>
@@ -461,15 +595,15 @@ img{max-width:100%}
 
       <div class="home-section" style="margin-top:16px">
         <div class="section-hdr">
-          <span class="section-title">Categories</span>
-          <span class="section-link">Voir tout</span>
+          <span class="section-title">Catégories</span>
+          <span class="section-link" onclick="goTo('chat')">Voir tout</span>
         </div>
         <div class="cat-grid">
-          <div class="cat-card" onclick="goToChat('Question de mathematiques')">
+          <div class="cat-card" onclick="goToChat('Question de mathématiques')">
             <div class="cat-icon" style="background:#EEF3FF"><i class="ti ti-math" style="color:var(--blue-main)"></i></div>
-            <span class="cat-label">Mathematiques</span>
+            <span class="cat-label">Mathématiques</span>
           </div>
-          <div class="cat-card" onclick="goToChat('Question d informatique')">
+          <div class="cat-card" onclick="goToChat('Question d\'informatique')">
             <div class="cat-icon" style="background:var(--green-pale)"><i class="ti ti-cpu" style="color:var(--green)"></i></div>
             <span class="cat-label">Informatique</span>
           </div>
@@ -481,19 +615,19 @@ img{max-width:100%}
             <div class="cat-icon" style="background:var(--orange-pale)"><i class="ti ti-abc" style="color:var(--orange)"></i></div>
             <span class="cat-label">Langues</span>
           </div>
-          <div class="cat-card" onclick="goToChat('Question d histoire')">
+          <div class="cat-card" onclick="goToChat('Question d\'histoire')">
             <div class="cat-icon" style="background:#FFF0F0"><i class="ti ti-building-castle" style="color:var(--red)"></i></div>
             <span class="cat-label">Histoire</span>
           </div>
-          <div class="cat-card" onclick="goToChat('Question d economie')">
+          <div class="cat-card" onclick="goToChat('Question d\'économie')">
             <div class="cat-icon" style="background:var(--purple-pale)"><i class="ti ti-chart-bar" style="color:var(--purple)"></i></div>
-            <span class="cat-label">Economie</span>
+            <span class="cat-label">Économie</span>
           </div>
           <div class="cat-card" onclick="goTo('code')">
             <div class="cat-icon" style="background:#F0FFF4"><i class="ti ti-terminal-2" style="color:#059669"></i></div>
-            <span class="cat-label">Developpement</span>
+            <span class="cat-label">Développement</span>
           </div>
-          <div class="cat-card" onclick="goToChat('J ai besoin d aide')">
+          <div class="cat-card" onclick="goToChat('J\'ai besoin d\'aide')">
             <div class="cat-icon" style="background:var(--bg)"><i class="ti ti-help-circle" style="color:var(--text-3)"></i></div>
             <span class="cat-label">Aide rapide</span>
           </div>
@@ -505,7 +639,7 @@ img{max-width:100%}
           <div class="donate-icon"><i class="ti ti-heart"></i></div>
           <div class="donate-text">
             <strong>EduBot est gratuit pour tous.</strong>
-            <p>Si vous le trouvez utile, soutenez son developpement via Mobile Money / Lumicash : +257 68 58 97 29 (Janvier NZAMBIMANA)</p>
+            <p>Soutenez son développement via Mobile Money / Lumicash : +257 68 58 97 29 (Janvier NZAMBIMANA)</p>
           </div>
         </div>
       </div>
@@ -520,7 +654,7 @@ img{max-width:100%}
         <i class="ti ti-messages"></i><span>Discussions</span>
       </div>
       <div class="nav-item" onclick="goTo('code')" id="nav-code">
-        <i class="ti ti-code"></i><span>Mes cours</span>
+        <i class="ti ti-code"></i><span>Code</span>
       </div>
       <div class="nav-item" onclick="goTo('settings')" id="nav-settings">
         <i class="ti ti-user-circle"></i><span>Profil</span>
@@ -537,8 +671,8 @@ img{max-width:100%}
         <div class="chat-hdr-status"><span class="dot"></span>En ligne</div>
       </div>
       <div class="hdr-actions">
-        <button class="hdr-btn"><i class="ti ti-world"></i></button>
-        <button class="hdr-btn"><i class="ti ti-dots-vertical"></i></button>
+        <button class="hdr-btn" onclick="clearHistory()" title="Effacer l'historique"><i class="ti ti-trash"></i></button>
+        <button class="hdr-btn" onclick="openAboutModal()"><i class="ti ti-info-circle"></i></button>
       </div>
     </div>
 
@@ -551,32 +685,31 @@ img{max-width:100%}
     </div>
 
     <div class="messages-area" id="messages-area">
-      <!-- Welcome message -->
       <div class="msg-row">
         <div class="msg-avatar"><i class="ti ti-brain"></i></div>
         <div>
           <div class="msg-bubble bot" id="welcome-bubble">
-            Bonjour ! Je suis <strong>EduBot</strong>, votre assistant pedagogique.<br><br>
-            Je peux vous aider en francais, anglais, swahili ou kirundi. Posez-moi n'importe quelle question !
+            Bonjour ! Je suis <strong>EduBot</strong>, votre assistant pédagogique.<br><br>
+            Je peux vous aider en français, anglais, swahili ou kirundi. Posez-moi n'importe quelle question !
           </div>
           <div class="msg-actions" id="welcome-chips">
             <button class="msg-action-btn" onclick="sendChip('Donne un exemple')">Donne un exemple</button>
-            <button class="msg-action-btn" onclick="sendChip('Comment ca fonctionne ?')">Comment ca fonctionne ?</button>
+            <button class="msg-action-btn" onclick="sendChip('Comment ça fonctionne ?')">Comment ça fonctionne ?</button>
           </div>
         </div>
       </div>
     </div>
 
     <div class="suggestion-chips" id="suggestion-chips">
-      <button class="chip" onclick="sendChip('Explique les bases de données')">Bases de donnees</button>
-      <button class="chip" onclick="sendChip('Qu est-ce que Python ?')">Python</button>
+      <button class="chip" onclick="sendChip('Explique les bases de données')">Bases de données</button>
+      <button class="chip" onclick="sendChip('Qu\'est-ce que Python ?')">Python</button>
       <button class="chip" onclick="sendChip('Comment faire une dissertation ?')">Dissertation</button>
-      <button class="chip" onclick="sendChip('Explique la derivee')">Derivee</button>
+      <button class="chip" onclick="sendChip('Explique la dérivée')">Dérivée</button>
     </div>
 
     <div class="chat-input-bar">
       <div class="chat-input-wrap">
-        <textarea id="chat-input" placeholder="Ecrivez votre message..." rows="1"
+        <textarea id="chat-input" placeholder="Écrivez votre message..." rows="1"
           onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"
           oninput="autoResize(this)"></textarea>
         <button class="mic-btn"><i class="ti ti-microphone"></i></button>
@@ -592,7 +725,7 @@ img{max-width:100%}
     <div class="hdr">
       <button class="hdr-back" onclick="goTo('home')"><i class="ti ti-arrow-left"></i></button>
       <div>
-        <div style="font-size:15px;font-weight:700">Generer du code</div>
+        <div style="font-size:15px;font-weight:700">Générer du code</div>
       </div>
       <div class="hdr-actions" style="margin-left:auto">
         <button class="hdr-btn"><i class="ti ti-history"></i></button>
@@ -601,13 +734,13 @@ img{max-width:100%}
     <div class="code-tabs">
       <div class="code-tab active" onclick="switchCodeTab('demande',this)">Demande</div>
       <div class="code-tab" onclick="switchCodeTab('langage',this)">Langage</div>
-      <div class="code-tab" onclick="switchCodeTab('resultat',this)" id="result-tab">Resultat</div>
+      <div class="code-tab" onclick="switchCodeTab('resultat',this)" id="result-tab">Résultat</div>
     </div>
 
     <!-- DEMANDE PANEL -->
     <div class="code-panel" id="code-panel-demande">
-      <div class="code-label">Decrivez ce que vous voulez coder</div>
-      <textarea class="code-textarea" id="code-description" placeholder="Cree une application web simple de gestion des etudiants avec HTML, CSS, JavaScript et stockage local." rows="4" oninput="updateCharCount(this)"></textarea>
+      <div class="code-label">Décrivez ce que vous voulez coder</div>
+      <textarea class="code-textarea" id="code-description" placeholder="Ex : Crée une application web simple de gestion des étudiants avec HTML, CSS, JavaScript." rows="4" oninput="updateCharCount(this)"></textarea>
       <div class="char-count"><span id="char-count">0</span>/500</div>
 
       <div class="code-label">Langage / Technologie</div>
@@ -622,15 +755,15 @@ img{max-width:100%}
 
       <button class="generate-btn" id="generate-btn" onclick="generateCode()">
         <i class="ti ti-sparkles"></i>
-        <span>Generer le code</span>
+        <span>Générer le code</span>
       </button>
 
       <div class="section-hdr" style="margin-top:20px"><span class="section-title">Suggestions</span></div>
       <div class="suggestions-list">
-        <div class="sugg-item" onclick="fillCodeDesc('Creer un formulaire de connexion avec validation')">Creer un formulaire de connexion<i class="ti ti-chevron-right"></i></div>
+        <div class="sugg-item" onclick="fillCodeDesc('Créer un formulaire de connexion avec validation')">Créer un formulaire de connexion<i class="ti ti-chevron-right"></i></div>
         <div class="sugg-item" onclick="fillCodeDesc('Calculatrice en JavaScript avec historique')">Calculatrice en JavaScript<i class="ti ti-chevron-right"></i></div>
         <div class="sugg-item" onclick="fillCodeDesc('Tableau de bord administrateur responsive')">Tableau de bord administrateur<i class="ti ti-chevron-right"></i></div>
-        <div class="sugg-item" onclick="fillCodeDesc('Application de notes To-Do List avec localStorage')">Application de notes (To-Do List)<i class="ti ti-chevron-right"></i></div>
+        <div class="sugg-item" onclick="fillCodeDesc('Application de notes To-Do List')">Application de notes (To-Do List)<i class="ti ti-chevron-right"></i></div>
       </div>
     </div>
 
@@ -638,29 +771,33 @@ img{max-width:100%}
     <div class="code-panel hidden-panel" id="code-panel-langage">
       <div class="code-label">Technologie principale</div>
       <div class="tech-grid">
-        <button class="tech-btn active" onclick="selectTech('web',this);switchCodeTab('demande',document.querySelector('.code-tab'))">Web HTML/CSS/JS</button>
-        <button class="tech-btn" onclick="selectTech('python',this);switchCodeTab('demande',document.querySelectorAll('.code-tab')[0])">Python</button>
+        <button class="tech-btn active" onclick="selectTech('web',this)">Web HTML/CSS/JS</button>
+        <button class="tech-btn" onclick="selectTech('python',this)">Python</button>
         <button class="tech-btn" onclick="selectTech('flutter',this)">Flutter / Dart</button>
         <button class="tech-btn" onclick="selectTech('java',this)">Java</button>
-        <button class="tech-btn" onclick="selectTech('sql',this)">SQL / Base de donnees</button>
+        <button class="tech-btn" onclick="selectTech('sql',this)">SQL / Base de données</button>
         <button class="tech-btn" onclick="selectTech('react',this)">React JS</button>
         <button class="tech-btn" onclick="selectTech('node',this)">Node.js</button>
         <button class="tech-btn" onclick="selectTech('php',this)">PHP</button>
       </div>
     </div>
 
-    <!-- RESULTAT PANEL -->
+    <!-- RÉSULTAT PANEL -->
     <div class="code-panel hidden-panel" id="code-panel-resultat">
       <div id="result-loading" class="hidden" style="text-align:center;padding:40px 0">
-        <div style="width:48px;height:48px;border-radius:50%;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><i class="ti ti-loader" style="font-size:24px;color:var(--blue-main);animation:spin 1s linear infinite"></i></div>
-        <div style="font-size:14px;font-weight:600;color:var(--text-2)">Generation en cours...</div>
-        <div style="font-size:12px;color:var(--text-3);margin-top:4px">Analyse et creation du code</div>
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+          <i class="ti ti-loader" style="font-size:24px;color:var(--blue-main);animation:spin 1s linear infinite"></i>
+        </div>
+        <div style="font-size:14px;font-weight:600;color:var(--text-2)">Génération en cours...</div>
+        <div style="font-size:12px;color:var(--text-3);margin-top:4px">Analyse et création du code</div>
       </div>
       <div id="result-content">
         <div style="text-align:center;padding:40px 0">
-          <div style="width:64px;height:64px;border-radius:50%;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 14px"><i class="ti ti-code-off" style="font-size:28px;color:var(--blue-main)"></i></div>
-          <div style="font-size:15px;font-weight:700;color:var(--text-1);margin-bottom:6px">Aucun code genere</div>
-          <div style="font-size:13px;color:var(--text-3)">Decrivez votre projet et cliquez sur<br>Generer le code</div>
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+            <i class="ti ti-code-off" style="font-size:28px;color:var(--blue-main)"></i>
+          </div>
+          <div style="font-size:15px;font-weight:700;color:var(--text-1);margin-bottom:6px">Aucun code généré</div>
+          <div style="font-size:13px;color:var(--text-3)">Décrivez votre projet et cliquez sur<br>Générer le code</div>
         </div>
       </div>
     </div>
@@ -670,20 +807,20 @@ img{max-width:100%}
   <div class="screen hidden" id="screen-settings">
     <div class="hdr">
       <button class="hdr-back" onclick="goTo('home')"><i class="ti ti-arrow-left"></i></button>
-      <div style="font-size:15px;font-weight:700">Parametres</div>
+      <div style="font-size:15px;font-weight:700">Paramètres</div>
     </div>
     <div class="settings-scroll">
       <div class="settings-section">
-        <div class="settings-section-title">Langue de reponse</div>
+        <div class="settings-section-title">Langue de réponse</div>
         <div class="settings-card">
           <div class="radio-group">
             <div class="radio-row active" onclick="selectLangSetting(this,'auto')">
               <div class="radio-dot"></div>
-              <span class="radio-label">Detection automatique (recommande)</span>
+              <span class="radio-label">Détection automatique (recommandé)</span>
             </div>
             <div class="radio-row" onclick="selectLangSetting(this,'fr')">
               <div class="radio-dot"></div>
-              <span class="radio-label">Francais</span>
+              <span class="radio-label">Français</span>
             </div>
             <div class="radio-row" onclick="selectLangSetting(this,'rn')">
               <div class="radio-dot"></div>
@@ -702,7 +839,7 @@ img{max-width:100%}
       </div>
 
       <div class="settings-section">
-        <div class="settings-section-title">Preferences</div>
+        <div class="settings-section-title">Préférences</div>
         <div class="settings-card">
           <div class="settings-row">
             <div class="settings-row-icon" style="background:var(--bg)"><i class="ti ti-moon" style="color:var(--text-2)"></i></div>
@@ -727,21 +864,48 @@ img{max-width:100%}
       </div>
 
       <div class="settings-section">
-        <div class="settings-section-title">A propos d'EduBot</div>
+        <div class="settings-section-title">À propos</div>
       </div>
-      <div class="about-card">
-        <div class="about-logo"><i class="ti ti-brain"></i></div>
-        <div class="about-name">EduBot</div>
-        <div class="about-sub">Developpe avec amour par Janvier NZAMBIMANA<br>Etudiant en M1, ITN</div>
-        <div class="about-version">Version 1.0.0</div>
-        <div class="about-donate">
-          <strong>Soutenir EduBot</strong>
-          EduBot est gratuit pour tous. Si vous le trouvez utile, vous pouvez soutenir son developpement via Mobile Money / Lumicash : +257 68 58 97 29 (Janvier NZAMBIMANA)
+      <!-- About card intégrée dans settings -->
+      <div class="about-card-v2">
+        <div class="about-hero">
+          <div class="about-logo-v2"><i class="ti ti-brain"></i></div>
+          <div class="about-app-name">EduBot</div>
+          <div class="about-app-tagline">Développé avec passion par Janvier NZAMBIMANA</div>
+          <div class="about-badges">
+            <span class="about-badge">Version 3.0.0</span>
+            <span class="about-badge">M1 ITN</span>
+          </div>
+        </div>
+        <div class="about-body">
+          <div class="about-dev-row">
+            <div class="about-dev-avatar"><i class="ti ti-user-circle"></i></div>
+            <div>
+              <div class="about-dev-name">Janvier NZAMBIMANA</div>
+              <div class="about-dev-role">Étudiant M1 — Informatique et Technologies du Numérique</div>
+              <div class="about-dev-contact">janviernzambimana91@gmail.com</div>
+            </div>
+          </div>
+          <div class="about-donate-section">
+            <div class="about-donate-title"><i class="ti ti-heart-filled"></i>Soutenir EduBot</div>
+            <div class="about-donate-body">
+              EduBot est gratuit pour tous les étudiants. Soutenez son développement :
+              <span class="about-donate-number">Mobile Money / Lumicash : +257 68 58 97 29</span>
+            </div>
+          </div>
         </div>
       </div>
 
       <div style="padding:0 16px 8px">
         <div class="settings-card">
+          <div class="settings-row" onclick="openAboutModal()" style="cursor:pointer">
+            <div class="settings-row-icon" style="background:var(--blue-pale)"><i class="ti ti-info-circle" style="color:var(--blue-main)"></i></div>
+            <div class="settings-row-text">
+              <div class="settings-row-title">À propos d'EduBot</div>
+              <div class="settings-row-sub">Modèles, fonctionnalités, version</div>
+            </div>
+            <div class="settings-row-right"><i class="ti ti-chevron-right"></i></div>
+          </div>
           <div class="settings-row" onclick="clearHistory()" style="cursor:pointer">
             <div class="settings-row-icon" style="background:#FFF0F0"><i class="ti ti-trash" style="color:var(--red)"></i></div>
             <div class="settings-row-text">
@@ -751,9 +915,9 @@ img{max-width:100%}
             <div class="settings-row-right"><i class="ti ti-chevron-right"></i></div>
           </div>
           <div class="settings-row">
-            <div class="settings-row-icon" style="background:#FFF0F0"><i class="ti ti-alert-circle" style="color:var(--orange)"></i></div>
+            <div class="settings-row-icon" style="background:var(--orange-pale)"><i class="ti ti-alert-circle" style="color:var(--orange)"></i></div>
             <div class="settings-row-text">
-              <div class="settings-row-title">Signaler un probleme</div>
+              <div class="settings-row-title">Signaler un problème</div>
               <div class="settings-row-sub">janviernzambimana91@gmail.com</div>
             </div>
             <div class="settings-row-right"><i class="ti ti-chevron-right"></i></div>
@@ -765,46 +929,49 @@ img{max-width:100%}
 
 </div><!-- end #app -->
 
-<style>
-@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-.stream-cursor{animation:blink 0.8s infinite;font-weight:300;color:var(--blue-main)}
-</style>
-
 <script>
 // ===== CONFIG =====
-const API_URL = 'https://edubot-fm38.onrender.com';
+const API_URL     = 'https://edubot-fm38.onrender.com';
 let currentScreen = 'home';
 let chatHistory   = [];
 let selectedLang  = 'auto';
 let selectedTech  = 'web';
 let isGenerating  = false;
 let msgCounter    = 0;
+let lastUserMsg   = ''; // pour le bouton "Réessayer"
+
+// ===== GESTION DES ERREURS CÔTÉ CLIENT =====
+// Transforme les erreurs réseau/JS en messages lisibles
+function friendlyNetworkError(err) {
+  const msg = (err.message || '').toLowerCase();
+  if (!navigator.onLine)
+    return "Vous n'êtes pas connecté à internet. Vérifiez votre connexion et réessayez.";
+  if (msg.includes('timeout') || msg.includes('timed out'))
+    return "La connexion a pris trop de temps. Réessayez dans quelques instants.";
+  if (msg.includes('failed to fetch') || msg.includes('networkerror') || msg.includes('load failed'))
+    return "Impossible de joindre le serveur EduBot. Vérifiez votre connexion.";
+  if (msg.includes('404'))
+    return "Le service EduBot est introuvable. L'équipe technique a été notifiée.";
+  if (msg.includes('429'))
+    return "Trop de requêtes en même temps. Patientez quelques secondes et réessayez.";
+  if (msg.includes('500') || msg.includes('502') || msg.includes('503'))
+    return "Le serveur rencontre une difficulté temporaire. Réessayez dans quelques instants.";
+  return "Une erreur temporaire est survenue. Réessayez dans quelques instants.";
+}
 
 // ===== STORAGE HELPERS =====
 function saveHistory() {
-  try {
-    // Garder max 100 messages
-    const toSave = chatHistory.slice(-100);
-    localStorage.setItem('edubot_history', JSON.stringify(toSave));
-  } catch(e) { console.warn('Sauvegarde impossible:', e); }
+  try { localStorage.setItem('edubot_history', JSON.stringify(chatHistory.slice(-100))); }
+  catch(e) {}
 }
-
 function loadHistory() {
-  try {
-    const raw = localStorage.getItem('edubot_history');
-    if (!raw) return [];
-    return JSON.parse(raw);
-  } catch(e) { return []; }
+  try { return JSON.parse(localStorage.getItem('edubot_history') || '[]'); }
+  catch(e) { return []; }
 }
-
 function saveMessages() {
   try {
-    const area = document.getElementById('messages-area');
-    if (!area) return;
-    // Sauvegarder chaque message (role + content + time)
     const msgs = [];
-    area.querySelectorAll('.msg-row').forEach(row => {
+    document.querySelectorAll('#messages-area .msg-row').forEach(row => {
       const isUser = row.classList.contains('user');
       const bubble = row.querySelector('.msg-bubble');
       const time   = row.querySelector('.msg-time');
@@ -816,56 +983,31 @@ function saveMessages() {
       });
     });
     localStorage.setItem('edubot_messages', JSON.stringify(msgs.slice(-100)));
-  } catch(e) { console.warn('Save messages error:', e); }
+  } catch(e) {}
 }
-
 function restoreMessages() {
   try {
-    const raw = localStorage.getItem('edubot_messages');
-    if (!raw) return;
-    const msgs = JSON.parse(raw);
-    if (!msgs || msgs.length === 0) return;
-    const area = document.getElementById('messages-area');
-    // Supprimer le message de bienvenue initial
+    const msgs = JSON.parse(localStorage.getItem('edubot_messages') || '[]');
+    if (!msgs.length) return;
     const welcome = document.getElementById('welcome-bubble');
     if (welcome) welcome.closest('.msg-row').remove();
     const chips = document.getElementById('welcome-chips');
     if (chips) chips.remove();
-    // Reconstruire les messages
-    msgs.forEach(m => {
-      restoreOneMessage(m.role, m.content, m.time);
-    });
+    msgs.forEach(m => restoreOneMessage(m.role, m.content, m.time));
+    const area = document.getElementById('messages-area');
     area.scrollTop = area.scrollHeight;
-  } catch(e) { console.warn('Restore error:', e); }
+  } catch(e) {}
 }
-
 function restoreOneMessage(role, content, timeStr) {
-  const area  = document.getElementById('messages-area');
-  const id    = 'msg-' + (++msgCounter);
-  const isBot = role === 'bot';
-  const row   = document.createElement('div');
-  row.className = 'msg-row' + (isBot ? '' : ' user');
+  const area = document.getElementById('messages-area');
+  const id   = 'msg-' + (++msgCounter);
+  const row  = document.createElement('div');
+  row.className = 'msg-row' + (role === 'bot' ? '' : ' user');
   row.id = id;
-  const formatted = formatMessage(content);
-  if (isBot) {
-    row.innerHTML = `
-      <div class="msg-avatar"><i class="ti ti-brain"></i></div>
-      <div>
-        <div class="msg-bubble bot" data-raw="${content.replace(/"/g,'&quot;')}">${formatted}</div>
-        <div class="msg-time">${timeStr || ''}</div>
-        <div class="msg-reactions">
-          <button class="react-btn" onclick="react(this,'liked')"><i class="ti ti-thumb-up"></i></button>
-          <button class="react-btn" onclick="react(this,'disliked')"><i class="ti ti-thumb-down"></i></button>
-          <button class="react-btn" onclick="copyMsg(this)"><i class="ti ti-copy"></i></button>
-        </div>
-        <div style="font-size:10px;color:var(--text-4);margin-top:4px;padding:0 2px;word-break:break-word">Verifiez les informations avant de les confirmer.</div>
-      </div>`;
+  if (role === 'bot') {
+    row.innerHTML = buildBotBubble(content, timeStr, false);
   } else {
-    row.innerHTML = `
-      <div>
-        <div class="msg-bubble user" data-raw="${content.replace(/"/g,'&quot;')}">${formatted}</div>
-        <div class="msg-time" style="justify-content:flex-end">${timeStr || ''}<i class="ti ti-checks"></i></div>
-      </div>`;
+    row.innerHTML = buildUserBubble(content, timeStr);
   }
   area.appendChild(row);
 }
@@ -882,27 +1024,23 @@ function clearHistory() {
       <div class="msg-avatar"><i class="ti ti-brain"></i></div>
       <div>
         <div class="msg-bubble bot" id="welcome-bubble">
-          Bonjour ! Je suis <strong>EduBot</strong>, votre assistant pedagogique.<br><br>
-          Je peux vous aider en francais, anglais, swahili ou kirundi. Posez-moi n'importe quelle question !
+          Bonjour ! Je suis <strong>EduBot</strong>, votre assistant pédagogique.<br><br>
+          Je peux vous aider en français, anglais, swahili ou kirundi. Posez-moi n'importe quelle question !
         </div>
         <div class="msg-actions" id="welcome-chips">
           <button class="msg-action-btn" onclick="sendChip('Donne un exemple')">Donne un exemple</button>
-          <button class="msg-action-btn" onclick="sendChip('Comment ca fonctionne ?')">Comment ca fonctionne ?</button>
+          <button class="msg-action-btn" onclick="sendChip('Comment ça fonctionne ?')">Comment ça fonctionne ?</button>
         </div>
       </div>
     </div>`;
-  showToast('Historique supprime');
+  showToast('Historique supprimé');
 }
 
 // ===== INIT =====
 window.addEventListener('load', () => {
-  // Restaurer historique
   chatHistory = loadHistory();
   restoreMessages();
-
-  setTimeout(() => {
-    document.getElementById('loader').classList.add('done');
-  }, 2200);
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 2200);
 });
 
 // ===== NAVIGATION =====
@@ -910,24 +1048,19 @@ function goTo(screen) {
   const prev = document.getElementById('screen-' + currentScreen);
   const next = document.getElementById('screen-' + screen);
   if (!next || screen === currentScreen) return;
-
   prev.classList.add('slide-left');
   setTimeout(() => prev.classList.add('hidden'), 320);
-
   next.classList.remove('hidden');
   setTimeout(() => next.classList.remove('slide-left'), 10);
-
   currentScreen = screen;
   updateBottomNav(screen);
 }
-
 function updateBottomNav(screen) {
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   const map = {home:'nav-home', chat:'nav-chat', code:'nav-code', settings:'nav-settings'};
   const el = document.getElementById(map[screen]);
   if (el) el.classList.add('active');
 }
-
 function goToChat(msg) {
   goTo('chat');
   if (msg) {
@@ -936,6 +1069,14 @@ function goToChat(msg) {
       sendMessage();
     }, 350);
   }
+}
+
+// ===== ABOUT MODAL =====
+function openAboutModal() {
+  document.getElementById('about-modal').classList.add('open');
+}
+function closeAboutModal() {
+  document.getElementById('about-modal').classList.remove('open');
 }
 
 // ===== SIDEBAR =====
@@ -964,42 +1105,23 @@ function selectLangSetting(row, lang) {
 
 // ===== DARK MODE =====
 const darkVars = {
-  '--bg':         '#0D1117',
-  '--surface':    '#161B22',
-  '--surface2':   '#1C2128',
-  '--text-1':     '#E6EDF3',
-  '--text-2':     '#8D96A0',
-  '--text-3':     '#6E7681',
-  '--text-4':     '#484F58',
-  '--border':     '#30363D',
-  '--blue-pale':  '#1C2A4A',
-  '--blue-border':'#2D4066',
-  '--green-pale': '#122420',
-  '--orange-pale':'#2A1F0E',
-  '--purple-pale':'#1E1536',
+  '--bg':'#0D1117','--surface':'#161B22','--surface2':'#1C2128',
+  '--text-1':'#E6EDF3','--text-2':'#8D96A0','--text-3':'#6E7681','--text-4':'#484F58',
+  '--border':'#30363D','--blue-pale':'#1C2A4A','--blue-border':'#2D4066',
+  '--green-pale':'#122420','--orange-pale':'#2A1F0E','--purple-pale':'#1E1536',
 };
 const lightVars = {
-  '--bg':         '#F5F7FF',
-  '--surface':    '#FFFFFF',
-  '--surface2':   '#F8FAFF',
-  '--text-1':     '#0F1B3D',
-  '--text-2':     '#3D4F7A',
-  '--text-3':     '#7B8BB2',
-  '--text-4':     '#B0BCDA',
-  '--border':     '#E4EAF6',
-  '--blue-pale':  '#EEF3FF',
-  '--blue-border':'#C7D6F9',
-  '--green-pale': '#ECFDF3',
-  '--orange-pale':'#FFFAEB',
-  '--purple-pale':'#F5F3FF',
+  '--bg':'#F5F7FF','--surface':'#FFFFFF','--surface2':'#F8FAFF',
+  '--text-1':'#0F1B3D','--text-2':'#3D4F7A','--text-3':'#7B8BB2','--text-4':'#B0BCDA',
+  '--border':'#E4EAF6','--blue-pale':'#EEF3FF','--blue-border':'#C7D6F9',
+  '--green-pale':'#ECFDF3','--orange-pale':'#FFFAEB','--purple-pale':'#F5F3FF',
 };
 let isDark = false;
 function toggleDark() {
   isDark = !isDark;
   document.getElementById('dark-toggle').classList.toggle('on', isDark);
   const vars = isDark ? darkVars : lightVars;
-  const root = document.documentElement;
-  for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
+  for (const [k, v] of Object.entries(vars)) document.documentElement.style.setProperty(k, v);
   showToast(isDark ? 'Mode sombre activé' : 'Mode clair activé');
 }
 
@@ -1009,55 +1131,77 @@ function autoResize(el) {
   el.style.height = Math.min(el.scrollHeight, 100) + 'px';
 }
 
-function addMessage(role, content) {
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function formatMessage(text) {
+  return escHtml(text)
+    .replace(/```[\w]*([\s\S]*?)```/g,'<pre style="background:#0F1B3D;color:#C8D6F8;padding:10px;border-radius:8px;font-family:var(--mono);font-size:12px;overflow-x:auto;margin:8px 0;white-space:pre-wrap;word-break:break-word">$1</pre>')
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/^### (.+)$/gm,'<h4>$1</h4>')
+    .replace(/^## (.+)$/gm,'<h4>$1</h4>')
+    .replace(/^- (.+)$/gm,'<li style="margin-left:14px;list-style:disc">$1</li>')
+    .replace(/\n/g,'<br>');
+}
+
+function buildUserBubble(content, timeStr) {
+  const t = timeStr || new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  return `
+    <div>
+      <div class="msg-bubble user" data-raw="${escHtml(content).replace(/"/g,'&quot;')}">${formatMessage(content)}</div>
+      <div class="msg-time" style="justify-content:flex-end">${t}<i class="ti ti-checks"></i></div>
+    </div>`;
+}
+
+function buildBotBubble(content, timeStr, isError) {
+  const t = timeStr || new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const bubbleClass = isError ? 'msg-bubble bot error-bubble' : 'msg-bubble bot';
+  return `
+    <div class="msg-avatar"><i class="ti ti-brain"></i></div>
+    <div>
+      <div class="${bubbleClass}" data-raw="${escHtml(content).replace(/"/g,'&quot;')}">${formatMessage(content)}</div>
+      <div class="msg-time">${t}</div>
+      <div class="msg-reactions">
+        <button class="react-btn" onclick="react(this,'liked')"><i class="ti ti-thumb-up"></i></button>
+        <button class="react-btn" onclick="react(this,'disliked')"><i class="ti ti-thumb-down"></i></button>
+        <button class="react-btn" onclick="copyMsg(this)"><i class="ti ti-copy"></i></button>
+      </div>
+      <div style="font-size:10px;color:var(--text-4);margin-top:4px;padding:0 2px">Vérifiez les informations avant de les confirmer.</div>
+    </div>`;
+}
+
+function buildErrorBubble(friendlyMsg, canRetry) {
+  const retryBtn = canRetry
+    ? `<button class="error-retry-btn" onclick="retryLastMessage()"><i class="ti ti-refresh"></i>Réessayer</button>`
+    : '';
+  return `
+    <div class="msg-avatar"><i class="ti ti-brain"></i></div>
+    <div>
+      <div class="error-card">
+        <div class="error-card-title"><i class="ti ti-alert-triangle"></i>Erreur de connexion</div>
+        <div class="error-card-body">${escHtml(friendlyMsg)}</div>
+        ${retryBtn}
+      </div>
+    </div>`;
+}
+
+function addMessage(role, content, isError) {
   const area = document.getElementById('messages-area');
   const id   = 'msg-' + (++msgCounter);
-  const isBot = role === 'bot';
-  const timeStr = new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
-
-  const row = document.createElement('div');
-  row.className = 'msg-row' + (isBot ? '' : ' user');
+  const row  = document.createElement('div');
+  row.className = 'msg-row' + (role === 'user' ? ' user' : '');
   row.id = id;
-
-  const formattedContent = formatMessage(content);
-
-  if (isBot) {
-    row.innerHTML = `
-      <div class="msg-avatar"><i class="ti ti-brain"></i></div>
-      <div>
-        <div class="msg-bubble bot" data-raw="${content.replace(/"/g,'&quot;')}">${formattedContent}</div>
-        <div class="msg-time">${timeStr}</div>
-        <div class="msg-reactions">
-          <button class="react-btn" onclick="react(this,'liked')"><i class="ti ti-thumb-up"></i></button>
-          <button class="react-btn" onclick="react(this,'disliked')"><i class="ti ti-thumb-down"></i></button>
-          <button class="react-btn" onclick="copyMsg(this)"><i class="ti ti-copy"></i></button>
-        </div>
-        <div style="font-size:10px;color:var(--text-4);margin-top:4px;padding:0 2px;word-break:break-word">Verifiez les informations avant de les confirmer.</div>
-      </div>`;
+  if (role === 'user') {
+    row.innerHTML = buildUserBubble(content);
+  } else if (isError) {
+    row.innerHTML = buildErrorBubble(content, true);
   } else {
-    row.innerHTML = `
-      <div>
-        <div class="msg-bubble user" data-raw="${content.replace(/"/g,'&quot;')}">${formattedContent}</div>
-        <div class="msg-time" style="justify-content:flex-end">${timeStr}<i class="ti ti-checks"></i></div>
-      </div>`;
+    row.innerHTML = buildBotBubble(content, null, false);
   }
-
   area.appendChild(row);
   area.scrollTop = area.scrollHeight;
   saveMessages();
   return id;
-}
-
-function formatMessage(text) {
-  return text
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .replace(/```[\w]*([\s\S]*?)```/g,'<pre style="background:#0F1B3D;color:#C8D6F8;padding:10px;border-radius:8px;font-family:var(--mono);font-size:12px;overflow-x:auto;margin:8px 0">$1</pre>')
-    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
-    .replace(/^### (.+)$/gm,'<h4>$1</h4>')
-    .replace(/^## (.+)$/gm,'<h4>$1</h4>')
-    .replace(/^- (.+)$/gm,'<li>$1</li>')
-    .replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>')
-    .replace(/\n/g,'<br>');
 }
 
 function addTyping() {
@@ -1079,16 +1223,14 @@ function removeTyping() {
 }
 
 function react(btn, type) {
-  btn.parentElement.querySelectorAll('.react-btn').forEach(b => {
-    b.classList.remove('liked','disliked');
-  });
+  btn.parentElement.querySelectorAll('.react-btn').forEach(b => b.classList.remove('liked','disliked'));
   btn.classList.add(type);
-  showToast(type === 'liked' ? 'Merci pour votre retour positif !' : 'Merci, nous ameliorerons EduBot.');
+  showToast(type === 'liked' ? 'Merci pour votre retour positif !' : 'Merci, nous améliorerons EduBot.');
 }
-
 function copyMsg(btn) {
   const bubble = btn.closest('div').previousElementSibling.previousElementSibling;
-  navigator.clipboard.writeText(bubble ? bubble.innerText : '').then(() => showToast('Copie dans le presse-papiers'));
+  navigator.clipboard.writeText(bubble ? (bubble.getAttribute('data-raw') || bubble.innerText) : '')
+    .then(() => showToast('Copié dans le presse-papiers'));
 }
 
 function sendChip(text) {
@@ -1096,10 +1238,46 @@ function sendChip(text) {
   sendMessage();
 }
 
+function retryLastMessage() {
+  if (!lastUserMsg || isGenerating) return;
+  document.getElementById('chat-input').value = lastUserMsg;
+  // Supprimer le dernier message d'erreur
+  const rows = document.querySelectorAll('#messages-area .msg-row');
+  if (rows.length > 0) {
+    const last = rows[rows.length - 1];
+    if (last.querySelector('.error-card')) last.remove();
+  }
+  sendMessage();
+}
+
+// Streaming mot par mot avec délai naturel côté client
+async function renderStreamingWords(text, bubbleEl, areaEl) {
+  const words = text.split(' ');
+  let rendered = '';
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i];
+    rendered += (i > 0 ? ' ' : '') + word;
+    bubbleEl.innerHTML = formatMessage(rendered) + '<span class="stream-cursor">▍</span>';
+    areaEl.scrollTop = areaEl.scrollHeight;
+
+    // Délai naturel selon ponctuation
+    let delay = 28;
+    if (word.endsWith('.') || word.endsWith('!') || word.endsWith('?')) delay = 65;
+    else if (word.endsWith(',') || word.endsWith(';') || word.endsWith(':')) delay = 38;
+    else if (word.endsWith('\n') || word.includes('\n')) delay = 45;
+    await new Promise(r => setTimeout(r, delay));
+  }
+  bubbleEl.innerHTML = formatMessage(rendered);
+  areaEl.scrollTop = areaEl.scrollHeight;
+  return rendered;
+}
+
 async function sendMessage() {
   const input = document.getElementById('chat-input');
   const msg   = input.value.trim();
   if (!msg || isGenerating) return;
+
+  lastUserMsg = msg;
   input.value = '';
   input.style.height = 'auto';
 
@@ -1111,115 +1289,118 @@ async function sendMessage() {
   document.getElementById('chat-send-btn').disabled = true;
 
   try {
-    const payload = { message: msg, history: chatHistory.slice(-10) };
     const res = await fetch(API_URL + '/chat/stream', {
-      method: 'POST',
+      method:  'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify(payload)
+      body:    JSON.stringify({message: msg, history: chatHistory.slice(-10)})
     });
-    if (!res.ok) throw new Error('Erreur serveur ' + res.status);
+
+    if (!res.ok) {
+      throw new Error('HTTP_' + res.status);
+    }
 
     removeTyping();
-    // Creer la bulle vide pour le streaming
-    const msgId = addStreamingMessage();
-    const bubble = document.getElementById('stream-bubble-' + msgId);
-    const reader = res.body.getReader();
+
+    // Créer bulle vide pour streaming
+    const area = document.getElementById('messages-area');
+    const id   = 'msg-' + (++msgCounter);
+    const row  = document.createElement('div');
+    row.className = 'msg-row';
+    row.id = id;
+    row.innerHTML = `
+      <div class="msg-avatar"><i class="ti ti-brain"></i></div>
+      <div>
+        <div class="msg-bubble bot" id="stream-bubble-${id}"><span class="stream-cursor">▍</span></div>
+        <div id="stream-time-${id}"></div>
+      </div>`;
+    area.appendChild(row);
+    area.scrollTop = area.scrollHeight;
+
+    const bubble  = document.getElementById('stream-bubble-' + id);
+    const reader  = res.body.getReader();
     const decoder = new TextDecoder();
-    let fullText = '';
-    let buffer = '';
+    let fullText  = '';
+    let modelUsed = '';
+    let buffer    = '';
 
     while (true) {
-      const { done, value } = await reader.read();
+      const {done, value} = await reader.read();
       if (done) break;
-      buffer += decoder.decode(value, { stream: true });
+      buffer += decoder.decode(value, {stream: true});
       const lines = buffer.split('\n');
-      buffer = lines.pop(); // garde la ligne incomplete
+      buffer = lines.pop();
       for (const line of lines) {
         if (!line.startsWith('data: ')) continue;
         try {
           const evt = JSON.parse(line.slice(6));
-          if (evt.type === 'chunk') {
+          if (evt.type === 'meta') {
+            modelUsed = evt.model_used || '';
+          } else if (evt.type === 'chunk') {
             fullText += evt.text;
-            bubble.innerHTML = formatMessage(fullText);
-            bubble.closest('.messages-area') && (bubble.closest('.messages-area').scrollTop = bubble.closest('.messages-area').scrollHeight);
+            // Rendu progressif : mettre à jour toutes les ~5 mots pour fluidité
+            bubble.innerHTML = formatMessage(fullText) + '<span class="stream-cursor">▍</span>';
+            area.scrollTop = area.scrollHeight;
           } else if (evt.type === 'done') {
+            bubble.removeAttribute('style');
+            bubble.innerHTML = formatMessage(fullText);
+            bubble.setAttribute('data-raw', fullText);
+            const timeStr = new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+            const timeDiv = document.getElementById('stream-time-' + id);
+            if (timeDiv) {
+              timeDiv.outerHTML = `
+                <div class="msg-time">${timeStr}</div>
+                <div class="msg-reactions">
+                  <button class="react-btn" onclick="react(this,'liked')"><i class="ti ti-thumb-up"></i></button>
+                  <button class="react-btn" onclick="react(this,'disliked')"><i class="ti ti-thumb-down"></i></button>
+                  <button class="react-btn" onclick="copyMsg(this)"><i class="ti ti-copy"></i></button>
+                </div>
+                <div style="font-size:10px;color:var(--text-4);margin-top:4px;padding:0 2px">Vérifiez les informations avant de les confirmer.</div>`;
+            }
             chatHistory.push({role:'assistant', content: fullText});
             saveHistory();
-            finalizeStreamingMessage(msgId, fullText);
+            saveMessages();
+            area.scrollTop = area.scrollHeight;
           }
         } catch(parseErr) {}
       }
     }
   } catch(e) {
     removeTyping();
-    addMessage('bot', 'Impossible de contacter EduBot.\n\nVerifiez votre connexion internet et reessayez.\n\nErreur : ' + e.message);
+    const friendlyMsg = friendlyNetworkError(e);
+    const errRow = document.createElement('div');
+    errRow.className = 'msg-row';
+    errRow.id = 'msg-' + (++msgCounter);
+    errRow.innerHTML = buildErrorBubble(friendlyMsg, true);
+    document.getElementById('messages-area').appendChild(errRow);
+    document.getElementById('messages-area').scrollTop = 999999;
+    saveMessages();
   }
 
   isGenerating = false;
   document.getElementById('chat-send-btn').disabled = false;
-  input.focus();
-}
-
-function addStreamingMessage() {
-  const area = document.getElementById('messages-area');
-  const id = ++msgCounter;
-  const timeStr = new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
-  const row = document.createElement('div');
-  row.className = 'msg-row';
-  row.id = 'msg-' + id;
-  row.innerHTML = `
-    <div class="msg-avatar"><i class="ti ti-brain"></i></div>
-    <div>
-      <div class="msg-bubble bot" id="stream-bubble-${id}"><span class="stream-cursor">▍</span></div>
-      <div class="msg-time" id="stream-time-${id}">${timeStr}</div>
-    </div>`;
-  area.appendChild(row);
-  area.scrollTop = area.scrollHeight;
-  return id;
-}
-
-function finalizeStreamingMessage(id, fullText) {
-  const bubble = document.getElementById('stream-bubble-' + id);
-  const timeDiv = document.getElementById('stream-time-' + id);
-  if (bubble) { bubble.setAttribute('data-raw', fullText); bubble.innerHTML = formatMessage(fullText); }
-  if (timeDiv) {
-    const timeStr = new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
-    timeDiv.outerHTML = `
-      <div class="msg-time">${timeStr}</div>
-      <div class="msg-reactions">
-        <button class="react-btn" onclick="react(this,'liked')"><i class="ti ti-thumb-up"></i></button>
-        <button class="react-btn" onclick="react(this,'disliked')"><i class="ti ti-thumb-down"></i></button>
-        <button class="react-btn" onclick="copyMsg(this)"><i class="ti ti-copy"></i></button>
-      </div>
-      <div style="font-size:10px;color:var(--text-4);margin-top:4px;padding:0 2px;word-break:break-word">Verifiez les informations avant de les confirmer.</div>`;
-  }
-  const area = document.getElementById('messages-area');
-  if (area) area.scrollTop = area.scrollHeight;
-  saveMessages();
+  document.getElementById('chat-input').focus();
 }
 
 // ===== FONT SIZE =====
-const fontSizes = { small: { msg:'11px', body:'12px', label:'Petite' }, medium: { msg:'13.5px', body:'14px', label:'Moyenne' }, large: { msg:'16px', body:'16px', label:'Grande' } };
+const fontSizes = {
+  small:  {msg:'11px', body:'12px', label:'Petite'},
+  medium: {msg:'13.5px', body:'14px', label:'Moyenne'},
+  large:  {msg:'16px', body:'16px', label:'Grande'}
+};
 function setFontSize(size, btn) {
   document.querySelectorAll('.font-size-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   const s = fontSizes[size];
-  document.documentElement.style.setProperty('--msg-font', s.msg);
   document.querySelectorAll('.msg-bubble').forEach(el => el.style.fontSize = s.msg);
   document.querySelectorAll('.chat-input-wrap textarea').forEach(el => el.style.fontSize = s.body);
-  const lbl = document.getElementById('font-size-label');
-  if (lbl) lbl.textContent = s.label;
+  document.getElementById('font-size-label').textContent = s.label;
   showToast('Taille du texte : ' + s.label);
 }
 
 // ===== OFFLINE DETECTION =====
 function updateOnlineStatus() {
   const banner = document.getElementById('offline-banner');
-  if (!navigator.onLine) {
-    banner.classList.add('show');
-  } else {
-    banner.classList.remove('show');
-  }
+  navigator.onLine ? banner.classList.remove('show') : banner.classList.add('show');
 }
 window.addEventListener('online', updateOnlineStatus);
 window.addEventListener('offline', updateOnlineStatus);
@@ -1228,21 +1409,27 @@ updateOnlineStatus();
 // ===== CODE GENERATOR =====
 function switchCodeTab(name, btn) {
   document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
+  // btn peut être un élément ou null
+  if (btn && btn.classList) btn.classList.add('active');
+  else {
+    // Trouver l'onglet par son index
+    const tabs = document.querySelectorAll('.code-tab');
+    const map  = {demande:0, langage:1, resultat:2};
+    if (map[name] !== undefined && tabs[map[name]]) tabs[map[name]].classList.add('active');
+  }
   document.querySelectorAll('.code-panel').forEach(p => p.classList.add('hidden-panel'));
-  document.getElementById('code-panel-' + name).classList.remove('hidden-panel');
+  const panel = document.getElementById('code-panel-' + name);
+  if (panel) panel.classList.remove('hidden-panel');
 }
 
 function updateCharCount(el) {
   document.getElementById('char-count').textContent = el.value.length;
 }
-
 function selectTech(tech, btn) {
   selectedTech = tech;
   document.querySelectorAll('.tech-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
-
 function fillCodeDesc(text) {
   document.getElementById('code-description').value = text;
   updateCharCount(document.getElementById('code-description'));
@@ -1251,60 +1438,63 @@ function fillCodeDesc(text) {
 
 async function generateCode() {
   const desc = document.getElementById('code-description').value.trim();
-  if (!desc) { showToast('Veuillez decrire votre projet d abord.'); return; }
+  if (!desc) { showToast('Veuillez décrire votre projet d\'abord.'); return; }
   if (isGenerating) return;
 
   isGenerating = true;
   const genBtn = document.getElementById('generate-btn');
-  genBtn.innerHTML = '<i class="ti ti-loader" style="animation:spin 1s linear infinite"></i><span>Generation en cours...</span>';
+  genBtn.innerHTML = '<i class="ti ti-loader" style="animation:spin 1s linear infinite"></i><span>Génération en cours...</span>';
   genBtn.style.opacity = '0.7';
 
-  const resultTab = document.getElementById('result-tab');
-  switchCodeTab('resultat', resultTab);
+  // Aller sur l'onglet résultat
+  const tabs = document.querySelectorAll('.code-tab');
+  if (tabs[2]) switchCodeTab('resultat', tabs[2]);
   document.getElementById('result-loading').classList.remove('hidden');
   document.getElementById('result-content').innerHTML = '';
 
   try {
-    const question = 'Cree une application ' + selectedTech + ' : ' + desc;
+    const question = `Crée une application ${selectedTech} : ${desc}`;
     const res = await fetch(API_URL + '/chat/stream', {
-      method: 'POST',
+      method:  'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({message: question, history: []})
+      body:    JSON.stringify({message: question, history: []})
     });
-    if (!res.ok) throw new Error('Erreur ' + res.status);
+    if (!res.ok) throw new Error('HTTP_' + res.status);
 
     document.getElementById('result-loading').classList.add('hidden');
-    // Zone de texte streaming pour le code
+
+    // Zone streaming code
     document.getElementById('result-content').innerHTML = `
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:8px">
         <i class="ti ti-loader" style="font-size:18px;color:var(--blue-main);animation:spin 1s linear infinite" id="code-stream-icon"></i>
-        <div style="font-size:13px;font-weight:700;color:var(--text-1)">Generation en cours...</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text-1)">Génération en cours — mot par mot...</div>
       </div>
-      <div style="background:#0F1B3D;border-radius:var(--radius-md);padding:14px;overflow-x:auto;min-height:80px" id="code-stream-box">
-        <span style="color:#C8D6F8;font-family:var(--mono);font-size:12px" id="code-stream-text"><span class="stream-cursor">▍</span></span>
+      <div class="code-block" id="code-stream-box">
+        <pre id="code-stream-text"><span class="stream-cursor">▍</span></pre>
       </div>`;
 
-    const reader = res.body.getReader();
+    const reader  = res.body.getReader();
     const decoder = new TextDecoder();
-    let fullText = '';
-    let buffer = '';
+    let fullText  = '';
     let modelUsed = '';
+    let buffer    = '';
 
     while (true) {
-      const { done, value } = await reader.read();
+      const {done, value} = await reader.read();
       if (done) break;
-      buffer += decoder.decode(value, { stream: true });
+      buffer += decoder.decode(value, {stream: true});
       const lines = buffer.split('\n');
       buffer = lines.pop();
       for (const line of lines) {
         if (!line.startsWith('data: ')) continue;
         try {
           const evt = JSON.parse(line.slice(6));
-          if (evt.type === 'meta') { modelUsed = evt.model_used || ''; }
-          else if (evt.type === 'chunk') {
+          if (evt.type === 'meta') {
+            modelUsed = evt.model_used || '';
+          } else if (evt.type === 'chunk') {
             fullText += evt.text;
             const box = document.getElementById('code-stream-text');
-            if (box) box.innerHTML = escapeHtml(fullText) + '<span class="stream-cursor">▍</span>';
+            if (box) box.innerHTML = escHtml(fullText) + '<span class="stream-cursor">▍</span>';
           } else if (evt.type === 'done') {
             showCodeResult(fullText, modelUsed);
           }
@@ -1313,28 +1503,23 @@ async function generateCode() {
     }
   } catch(e) {
     document.getElementById('result-loading').classList.add('hidden');
+    const friendly = friendlyNetworkError(e);
     document.getElementById('result-content').innerHTML = `
-      <div style="padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md)">
-        <div style="font-size:14px;font-weight:600;color:var(--red);margin-bottom:8px">Erreur de generation</div>
-        <div style="font-size:13px;color:var(--text-2)">Verifiez votre connexion et reessayez.<br>${e.message}</div>
+      <div class="error-card">
+        <div class="error-card-title"><i class="ti ti-alert-triangle"></i>Erreur de génération</div>
+        <div class="error-card-body">${escHtml(friendly)}</div>
+        <button class="error-retry-btn" onclick="generateCode()"><i class="ti ti-refresh"></i>Réessayer</button>
       </div>`;
   }
 
   isGenerating = false;
-  genBtn.innerHTML = '<i class="ti ti-sparkles"></i><span>Generer le code</span>';
+  genBtn.innerHTML = '<i class="ti ti-sparkles"></i><span>Générer le code</span>';
   genBtn.style.opacity = '1';
 }
 
-function escapeHtml(text) {
-  return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-
 function showCodeResult(response, modelUsed) {
-  const safeResp = response
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-
-  const formattedResp = safeResp
-    .replace(/```[\w]*([\s\S]*?)```/g,'<pre style="font-family:var(--mono);font-size:12px;line-height:1.7;color:#C8D6F8;white-space:pre-wrap">$1</pre>')
+  const formatted = escHtml(response)
+    .replace(/```[\w]*([\s\S]*?)```/g,'<pre style="font-family:var(--mono);font-size:12px;line-height:1.7;color:#C8D6F8;white-space:pre-wrap;word-break:break-word">$1</pre>')
     .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
     .replace(/^#{1,3} (.+)$/gm,'<div style="font-size:14px;font-weight:700;color:var(--text-1);margin:14px 0 6px">$1</div>')
     .replace(/\n/g,'<br>');
@@ -1343,30 +1528,29 @@ function showCodeResult(response, modelUsed) {
     <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:8px">
       <i class="ti ti-check-circle" style="font-size:18px;color:var(--green)"></i>
       <div>
-        <div style="font-size:13px;font-weight:700;color:var(--text-1)">Code genere avec succes</div>
-        <div style="font-size:11px;color:var(--text-3)">Modele : ${modelUsed || 'EduBot AI'}</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text-1)">Code généré avec succès</div>
+        <div style="font-size:11px;color:var(--text-3)">Modèle : ${escHtml(modelUsed || 'EduBot AI')}</div>
       </div>
     </div>
-    <div style="background:#0F1B3D;border-radius:var(--radius-md);padding:14px;overflow-x:auto">${formattedResp}</div>
-    <div style="display:flex;gap:8px;margin-top:10px">
-      <button class="code-action-btn" onclick="copyCode()"><i class="ti ti-copy"></i>Copier</button>
-      <button class="code-action-btn" style="background:var(--blue-pale);color:var(--blue-main);border-color:var(--blue-border)" onclick="sendToChat()"><i class="ti ti-messages"></i>Discuter</button>
+    <div class="code-block">${formatted}</div>
+    <div class="code-result-actions">
+      <button class="code-action-btn" onclick="copyCodeResult()"><i class="ti ti-copy"></i>Copier</button>
+      <button class="code-action-btn" style="background:var(--blue-pale);color:var(--blue-main);border-color:var(--blue-border)" onclick="sendCodeToChat()"><i class="ti ti-messages"></i>Discuter</button>
     </div>
-    <div style="margin-top:10px;padding:10px 12px;background:var(--orange-pale);border:1px solid #FDD;border-radius:var(--radius-md);font-size:11px;color:var(--text-2);line-height:1.6;word-break:break-word">
-      <strong style="color:var(--orange)">IMPORTANT</strong> : Veuillez verifier les informations et le code avant de les utiliser ou de les confirmer.<br>
-      <span style="color:var(--text-3)">Janvier NZAMBIMANA | M1 ITN &nbsp;|&nbsp; Support :janviernzambimana91@gmail.com</span>
+    <div style="margin-top:10px;padding:10px 12px;background:var(--orange-pale);border:1px solid #FDD;border-radius:var(--radius-md);font-size:11px;color:var(--text-2);line-height:1.6">
+      <strong style="color:var(--orange)">IMPORTANT</strong> : Vérifiez et testez le code avant de l'utiliser en production.<br>
+      <span style="color:var(--text-3)">Janvier NZAMBIMANA | M1 ITN — Support : janviernzambimana91@gmail.com</span>
     </div>`;
 }
 
-function copyCode() {
+function copyCodeResult() {
   const content = document.getElementById('result-content');
   navigator.clipboard.writeText(content ? content.innerText : '')
-    .then(() => showToast('Code copie dans le presse-papiers'));
+    .then(() => showToast('Code copié dans le presse-papiers'));
 }
-
-function sendToChat() {
+function sendCodeToChat() {
   goTo('chat');
-  showToast('Continuez a discuter du code dans le chat');
+  showToast('Continuez à discuter du code dans le chat');
 }
 </script>
 </body>
